@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Contingent Workforce Management";
 const MODULE_SLUG = "cwm";
-const KEY_ENTITIES: string[] = ["Contingent Worker","Worker Assignment","Department","Job Title","Location","Supplier","Time Entry","Timesheet","Worker Requisition","Worker Document","Document Type","Worker Checklist Item","Supplier Contact","Service Agreement","Assignment Rate","Candidate","Candidate Submission","Assignment Change","Requisition Distribution","Supplier Invoice","Supplier Invoice Line","Contractor Tax Form","Requisition Approval","Approval Rule","Checklist Template","Checklist Template Item","Statement of Work"];
+const KEY_ENTITIES: string[] = ["Assignments","Contingent Workers","Departments","Job Titles","Locations","Suppliers","Supplier Contacts","Requisitions","Checklist Items","Contracts","Time Entries","Timesheets","Invoice Lines","Invoices","Worker Documents","Candidate Submissions","Candidates","Statements of Work","Checklist Template Items","Checklist Templates","Classification Reviews","Assignment Changes","Background Checks","Requisition Approvals"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

@@ -1,12 +1,12 @@
 # CWM Playbook
 
 Free Contingent Workforce Management (CWM) playbook skill: give it to Meta
-Muse, Grok Bot or Claude Code and your agent builds it for you: Contingent
-Worker, Worker Assignment, Department, Job Title, and more.
+Muse, Grok Bot or Claude Code and your agent builds it for you: Assignments,
+Contingent Workers, Departments, Job Titles, and more.
 
-Source contingent workers through approved staffing suppliers, manage rate
-cards, and reconcile timesheets and invoices end-to-end. Your agent builds
-it as a module on
+Source contingent workers through approved staffing suppliers, manage
+assignments and contracts, and reconcile timesheets and invoices end-to-end.
+Your agent builds it as a module on
 [Semantius](https://www.semantius.com), the agent-first operational
 data platform (free tier, or self-host it and keep your data). No
 per-seat CWM license, no vendor lock-in: the
@@ -15,20 +15,18 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Contingent Workforce Management module. The common setup includes
-Worker and assignment tracking, Timesheets, Worker requests, Worker
-documents, Onboarding and offboarding checklists, Supplier contacts,
-Supplier and contractor agreements, Overtime and other rate types, Candidate
-submissions.
-
-Common setup entities: Contingent Worker, Worker Assignment, Department, Job
-Title, Location, Supplier, Time Entry, Timesheet, Worker Requisition, Worker
-Document, Document Type, Worker Checklist Item, Supplier Contact, Service
-Agreement, Assignment Rate, Candidate, Candidate Submission.
-
-Also available in the questionnaire: Assignment extensions and changes,
-Sending requests to suppliers, Supplier invoice checking, Contractor tax
-forms, Multi-step request approval, Approval rules, Checklist templates,
+Assignments, Staffing suppliers, Requisitions, Onboarding checklists,
+Contracts, Timesheets, Invoices, Worker documents, Candidate submissions,
 Statements of work.
+
+Common setup entities: Assignments, Contingent Workers, Departments, Job
+Titles, Locations, Suppliers, Supplier Contacts, Requisitions, Checklist
+Items, Contracts, Time Entries, Timesheets, Invoice Lines, Invoices, Worker
+Documents, Candidate Submissions, Candidates, Statements of Work.
+
+Also available in the questionnaire: Checklist templates, Classification
+reviews, Assignment changes, Offboarding checklists, Background checks,
+Requisition approvals.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

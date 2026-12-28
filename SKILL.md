@@ -3,13 +3,13 @@ name: cwm-playbook
 description: >-
   Build a free Contingent Workforce Management (CWM) module on Semantius. Use
   for requests to build a CWM, contingent worker, contractor timesheet or
-  staffing supplier system, in any wording. Typical entities: Contingent
-  Worker, Worker Assignment, Department, Job Title, Location, Supplier, Time
-  Entry, Timesheet, Worker Requisition, Worker Document, Document Type, Worker
-  Checklist Item, Supplier Contact, Service Agreement, Assignment Rate,
-  Candidate, Candidate Submission. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  staffing supplier system, in any wording. Typical entities: Assignments,
+  Contingent Workers, Departments, Job Titles, Locations, Suppliers, Supplier
+  Contacts, Requisitions, Checklist Items, Contracts, Time Entries,
+  Timesheets, Invoice Lines, Invoices, Worker Documents, Candidate
+  Submissions, Candidates, Statements of Work. Agent-first system of record:
+  entities, relationships, roles, permissions, rules and business logic, from
+  a data model driven by metadata.
 ---
 
 # CWM Playbook
@@ -20,53 +20,44 @@ Whether it already exists on the user's instance is unknown until the
 module-exists check below. If it exists, extend it. If it does not
 exist, build it new.
 
-Features. The core feature is always included. Common features are included
-in the common setup. Also available features are included only when the user
-chooses them in the questionnaire. Every entity and enum belongs to every
-feature that needs it and is built once, when at least one of its features
-is included, adjusted only by naming rules and by deduplication against the
-user's instance.
+Features. The core features are always included. Common features are
+included in the common setup. Also available features are included only when
+the user chooses them in the questionnaire. Every entity and enum belongs to
+every feature that needs it and is built once, when at least one of its
+features is included, adjusted only by naming rules and by deduplication
+against the user's instance.
 
 **Core:**
 
-- Worker and assignment tracking. Entities: Contingent Worker, Worker
-  Assignment, Department, Job Title, Location, Supplier. Enums: Assignment End
-  Reason, Supplier Type, Worker Type.
+- Assignments. Entities: Assignments, Contingent Workers, Departments, Job
+  Titles, Locations. Enums: Assignment End Reason, Worker Type.
+- Staffing suppliers. Entities: Suppliers, Supplier Contacts. Enums:
+  Supplier Type.
+- Requisitions. Entities: Requisitions, Departments, Job Titles, Locations.
+  Enums: Requisition Reason.
 
 **Common:**
 
-- Timesheets. Entities: Time Entry, Timesheet, Worker Assignment. Enums:
-  Hour Type.
-- Worker requests. Entities: Worker Requisition, Department, Job Title,
-  Location. Enums: Request Reason, Worker Type.
-- Worker documents. Entities: Worker Document, Contingent Worker, Document
-  Type.
-- Onboarding and offboarding checklists. Entities: Worker Checklist Item,
-  Worker Assignment.
-- Supplier contacts. Entities: Supplier Contact, Supplier.
-- Supplier and contractor agreements. Entities: Service Agreement, Supplier.
-  Enums: Contract Type.
-- Overtime and other rate types. Entities: Assignment Rate, Worker
-  Assignment. Enums: Hour Type.
-- Candidate submissions. Entities: Candidate, Candidate Submission,
-  Supplier, Worker Requisition. Enums: Decline Reason.
+- Onboarding checklists. Entities: Checklist Items.
+- Contracts. Entities: Contracts, Suppliers. Enums: Contract Type.
+- Timesheets. Entities: Time Entries, Timesheets. Enums: Rate Type.
+- Invoices. Entities: Invoice Lines, Invoices, Suppliers, Timesheets.
+- Worker documents. Entities: Worker Documents. Enums: Document Type.
+- Candidate submissions. Entities: Candidate Submissions, Candidates,
+  Requisitions, Suppliers. Enums: Rejection Reason.
+- Statements of work. Entities: Statements of Work, Departments, Suppliers.
 
 **Also available:**
 
-- Assignment extensions and changes. Entities: Assignment Change, Worker
-  Assignment.
-- Sending requests to suppliers. Entities: Requisition Distribution,
-  Supplier, Supplier Contact, Worker Requisition.
-- Supplier invoice checking. Entities: Supplier Invoice, Supplier Invoice
-  Line, Supplier, Time Entry, Timesheet, Worker Assignment.
-- Contractor tax forms. Entities: Contractor Tax Form, Contingent Worker.
-- Multi-step request approval. Entities: Requisition Approval, Worker
-  Requisition.
-- Approval rules. Entities: Approval Rule, Department, Requisition Approval,
-  Worker Requisition.
-- Checklist templates. Entities: Checklist Template, Checklist Template
-  Item, Worker Checklist Item. Enums: Worker Type.
-- Statements of work. Entities: Statement of Work, Department, Supplier.
+- Checklist templates. Entities: Checklist Template Items, Checklist
+  Templates, Checklist Items. Enums: Worker Type.
+- Classification reviews. Entities: Classification Reviews.
+- Assignment changes. Entities: Assignment Changes. Enums: Assignment Change
+  Reason, Assignment Change Type.
+- Offboarding checklists. Entities: Checklist Items.
+- Background checks. Entities: Background Checks. Enums: Background Check
+  Type.
+- Requisition approvals. Entities: Requisition Approvals, Requisitions.
 
 **On request:**
 
@@ -75,59 +66,69 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Supplier insurance and licenses. Entities: Supplier, Supplier Compliance
-  Document.
-- Background checks. Entities: Background Check, Contingent Worker.
-- Job templates. Entities: Job Template, Job Title, Worker Requisition.
-- Rate cards. Entities: Job Title, Location, Rate Card, Rate Card Line,
-  Supplier.
-- Worker classification reviews. Entities: Classification Review,
-  Contingent Worker.
-- Purchase orders for assignments. Entities: Purchase Order, Supplier,
-  Supplier Invoice, Worker Assignment.
-- Candidate interviews. Entities: Candidate, Candidate Interview,
-  Candidate Submission, Worker Requisition.
-- Contract templates. Entities: Contract Template, Service Agreement,
-  Statement of Work.
-- Milestones and deliverables. Entities: SOW Milestone, Statement of Work.
-- Required documents by job or location. Entities: Document Requirement,
-  Document Type, Job Title, Location, Worker Document.
-- Time and cost by project. Entities: Project, Time Entry, Timesheet,
-  Worker Assignment.
-- Worker evaluations. Entities: Worker Assignment, Worker Evaluation.
-- Worker expenses. Entities: Expense Item, Expense Report, Worker
-  Assignment.
-- System and site access. Entities: Access Grant, Worker Assignment.
-- Issued equipment. Entities: Issued Equipment, Worker Assignment.
-- Overtime and premium pay rules. Entities: Overtime Rule, Time Entry,
-  Timesheet.
-- Classification questionnaires. Entities: Classification Answer,
-  Classification Question, Classification Review.
-- Contingent labor budgets. Entities: Contingent Labor Budget, Department,
-  Worker Assignment.
-- Conversion to employee. Entities: Contingent Worker, Supplier, Worker
-  Assignment, Worker Conversion.
-- Offers to candidates. Entities: Candidate, Candidate Offer, Candidate
-  Submission, Worker Requisition.
-- Required training. Entities: Contingent Worker, Location, Training
-  Completion, Training Requirement.
-- Several legal entities. Entities: Legal Entity, Worker Assignment.
-- Shift scheduling. Entities: Location, Shift Assignment, Work Shift,
-  Worker Assignment.
-- Statement of work changes. Entities: SOW Change Order, Statement of
-  Work.
-- Talent pools. Entities: Contingent Worker, Talent Pool, Talent Pool
-  Member.
-- Tenure limits. Entities: Location, Tenure Policy, Worker Assignment.
-- Worker skills. Entities: Contingent Worker, Skill, Worker Skill.
-- Supplier groups. Entities: Requisition Distribution, Supplier, Supplier
-  Group, Supplier Group Member, Worker Requisition.
-- Supplier reviews. Entities: Supplier, Supplier Review.
-- Cost splits. Entities: Assignment Cost Split, Cost Center, Worker
-  Assignment.
-- Bids for project work. Entities: Bid Request, Supplier, Supplier Bid.
-- Program fees. Entities: Program Fee, Supplier, Supplier Invoice.
-- Worker absences. Entities: Worker Absence, Worker Assignment.
+- Access grants. Entities: Access Grants.
+- Insurance certificates. Entities: Insurance Certificates, Suppliers.
+- Rate cards. Entities: Job Titles, Locations, Rate Card Lines, Rate
+  Cards, Suppliers.
+- Worker evaluations. Entities: Worker Evaluations.
+- SOW milestones. Entities: Milestones, Statements of Work.
+- Cost center charging. Entities: Cost Centers.
+- Purchase orders. Entities: Invoices, Purchase Orders, Suppliers.
+- Requisition distribution. Entities: Requisition Distributions,
+  Requisitions, Supplier Contacts, Suppliers.
+- Interviews. Entities: Candidate Submissions, Candidates, Interviews,
+  Requisitions.
+- Issued equipment. Entities: Issued Equipment.
+- Contract templates. Entities: Contract Templates, Contracts.
+- Job templates. Entities: Job Templates, Job Titles, Requisitions.
+- Labor budgets. Entities: Budgets, Departments.
+- Worker training. Entities: Training Completions, Training Courses.
+- Expense reports. Entities: Expense Items, Expense Reports.
+- Supplier reviews. Entities: Supplier Reviews, Suppliers.
+- Assignment rates. Entities: Assignment Rates.
+- Compliance requirements. Entities: Compliance Requirements, Job Titles,
+  Locations, Worker Documents.
+- Policy acknowledgments. Entities: Policies, Policy Acknowledgments.
+- Projects. Entities: Projects.
+- Talent pools. Entities: Talent Pool Members, Talent Pools.
+- Tenure policies. Entities: Tenure Policies.
+- Worker skills. Entities: Skills, Worker Skills.
+- Change orders. Entities: Change Orders, Statements of Work.
+- Conversions to employee. Entities: Conversions, Suppliers.
+- Approval rules. Entities: Approval Rules, Departments, Requisition
+  Approvals, Requisitions.
+- Classification questionnaires. Entities: Classification Answers,
+  Classification Questions, Classification Reviews.
+- Cost allocations. Entities: Cost Allocations, Cost Centers.
+- Legal entities. Entities: Legal Entities.
+- Project assignments. Entities: Project Assignments, Projects.
+- Project time tracking. Entities: Projects, Time Entries, Timesheets.
+- Invoice adjustments. Entities: Invoice Adjustments, Invoices.
+- Requests for proposal. Entities: Requests for Proposal, Statements of
+  Work, Supplier Proposals, Suppliers.
+- Shift scheduling. Entities: Locations, Shift Assignments, Shifts.
+- SOW fees. Entities: SOW Fees, Statements of Work.
+- Contract amendments. Entities: Contract Amendments, Contracts.
+- Overtime rules. Entities: Locations, Overtime Rules, Time Entries,
+  Timesheets.
+- SOW status updates. Entities: SOW Status Updates, Statements of Work.
+- Supplier qualification. Entities: Supplier Qualifications, Suppliers.
+- Worker absences. Entities: Worker Absences.
+- Supplier distribution lists. Entities: Distribution List Suppliers,
+  Distribution Lists, Requisitions, Suppliers.
+- Worker incidents. Entities: Suppliers, Worker Incidents.
+- Contract clauses. Entities: Contract Clause Uses, Contract Clauses,
+  Contracts.
+- Scored evaluations. Entities: Evaluation Criteria, Evaluation Scores,
+  Worker Evaluations.
+- Screening questions. Entities: Candidate Submissions, Candidates,
+  Requisitions, Screening Answers, Screening Questions.
+- Supplier improvement plans. Entities: Supplier Improvement Plans,
+  Suppliers.
+- Task codes. Entities: Task Codes, Time Entries, Timesheets.
+- Rates by job category. Entities: Job Categories, Job Titles, Rate Card
+  Lines, Rate Cards, Suppliers.
+- System catalog. Entities: Access Grants, Systems.
 
 **Related domains:**
 
@@ -136,31 +137,84 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Accounts Payable (Cost Center, Department, Legal Entity, Project,
-  Purchase Order, Supplier)
-- Human Resources (Cost Center, Department, Job Title, Legal Entity,
-  Location, Skill)
-- Procurement (Cost Center, Department, Legal Entity, Location, Purchase
-  Order, Supplier)
-- Applicant Tracking (Department, Job Title, Location, Skill)
-- Identity and Access Management
-- Workplace Safety (Location)
-- Payroll and Employer of Record (Cost Center, Department)
+- Core HR (Cost Centers, Departments, Job Titles, Legal Entities,
+  Locations, Policies, Skills)
+- Employee recruiting (Departments, Job Titles, Locations, Skills)
+- Accounts payable (Cost Centers, Departments, Legal Entities, Projects,
+  Purchase Orders, Suppliers)
+- Procurement (Cost Centers, Departments, Legal Entities, Locations,
+  Purchase Orders, Suppliers)
+- Identity and Access Management (Systems)
+- Payroll and Employer of Record
+- Workplace Safety (Locations)
+- Background Screening
 
-Similar products: SAP Fieldglass, Workday VNDLY, Beeline, Conexis VMS,
-Worksuite, Flextrack, Coupa Contingent Workforce, Deel, Pixid VMS Pro,
-SimplifyVMS, WorkMarket, Worksome.
+Similar products: Beeline, SAP Fieldglass, Deel, Workday VNDLY, Worksuite,
+Conexis VMS, Pixid VMS Pro, WorkMarket, Worksome, Flextrack, SimpleVMS,
+SimplifyVMS.
 
 **Notes (modeling facts the build applies):**
 
-- Contingent Worker records why a worker counts as an independent contractor
-  and when this was decided (federal labor law).
-- Contingent Worker records when and by whom work authorization was
-  confirmed (immigration law).
-- Contractor Tax Form records the taxpayer number (tax law).
-- Supplier records when its state registration was last checked, and Worker
-  Assignment when the pay of comparable employees was given to the supplier
-  (state temporary worker laws).
+- Contingent Worker records the taxpayer identification number of a
+  contractor paid directly (tax reporting law).
+- Contingent Worker records when a contractor was reported to the state
+  (California contractor reporting law).
+- Assignment records the supplier's confirmation that it verified the
+  worker's work authorization (immigration law).
+- Assignment records when the pay and benefits of comparable employees were
+  given to the staffing agency (temporary labor law).
+- Supplier records when its registration as a staffing agency was last
+  checked (temporary labor law).
+- Background Check records when the disclosure and the notices before and
+  after an adverse decision were given (background check law).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Approved invoices to accounting (Invoice Lines, Invoices): Send approved
+  invoices to the accounting system and take the payment status back.
+- Electronic signature (Contracts, Statements of Work): Send a contract
+  out for electronic signature and take back the signed copy.
+- HR data sync (Contingent Workers, Departments, Locations): Take
+  departments, locations and managers from the HR system and send worker
+  data to it.
+- Account provisioning (Access Grants, Assignments): Tell the identity
+  system to open accounts at the start of an assignment and close them at
+  its end.
+- Scheduled invoice creation (Invoices, Timesheets): Create invoices from
+  approved time and expenses by itself on a billing schedule.
+- Contractor payments (Contingent Workers, Invoices): Pay approved
+  contractor invoices through a payment service in the contractor's
+  currency.
+- Background check ordering (Background Checks): Order a check from the
+  screening company and take back its status and result.
+- Electronic filing of Form 1099 (Contingent Workers, Invoices): Send the
+  yearly Form 1099-NEC data to the IRS and the contractor.
+- Hours from time clocks (Time Entries, Timesheets): Take worked hours
+  from a time clock or the agency's time system.
+- Candidate matching (Candidate Submissions, Requisitions): Read resumes
+  and rank candidates or known workers against a requisition.
+- Purchase orders from the purchasing system (Purchase Orders): Take
+  purchase orders and their remaining amount from the purchasing system.
+- Tax ID verification (Worker Documents): Check a contractor's name and
+  taxpayer identification number against IRS data.
+- Requests to job boards and marketplaces (Requisitions): Post a request
+  to a career site, job board or freelancer marketplace and bring applicants
+  in.
+- Contractor insurance purchase (Contingent Workers, Insurance
+  Certificates): Let an independent contractor buy the required insurance
+  from a partner and take the policy back.
+- Identity verification (Contingent Workers): Confirm through an identity
+  service that the worker is the person they claim to be.
+- Market rate data (Rate Cards, Requisitions): Bring in market rates for a
+  job and location from a data provider.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -234,24 +288,22 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Supplier insurance and licenses, Background checks, Job templates, Rate
-   cards, Worker classification reviews and 28 more. Just ask if you want to
-   see the full list." This is information, not a question.
+   Access grants, Insurance certificates, Rate cards, Worker evaluations,
+   SOW milestones and 44 more. Just ask if you want to see the full list."
+   This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core feature and the common features (Timesheets, Worker requests, Worker
-   documents, Onboarding and offboarding checklists, Supplier contacts,
-   Supplier and contractor agreements, Overtime and other rate types,
-   Candidate submissions), and apply any feature choices already named in
-   the request. Also available features (Assignment extensions and changes,
-   Sending requests to suppliers, Supplier invoice checking, Contractor tax
-   forms, Multi-step request approval, Approval rules, Checklist templates,
-   Statements of work) are included only when the request or questionnaire
-   chooses them.
+   core features and the common features (Onboarding checklists, Contracts,
+   Timesheets, Invoices, Worker documents, Candidate submissions, Statements
+   of work), and apply any feature choices already named in the request.
+   Also available features (Checklist templates, Classification reviews,
+   Assignment changes, Offboarding checklists, Background checks,
+   Requisition approvals) are included only when the request or
+   questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
-   two messages. The core feature is always included and is not listed. List
-   the common features with the entities each holds, say "We recommend
+   two messages. The core features are always included and are not listed.
+   List the common features with the entities each holds, say "We recommend
    including all of these" and ask whether the user wants them all. The
    reply is "all", "none" or the features the user wants. After the answer,
    list the also available features the same way, without a recommendation,
@@ -282,3 +334,20 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `cwm-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.
